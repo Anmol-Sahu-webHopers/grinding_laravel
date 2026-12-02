@@ -45,3 +45,12 @@ php artisan boost:install
 
 Boost replaces these bootstrap instructions with guidelines tailored to the application. After installation, read `AGENTS.md` again and continue with the user's original request using the generated guidelines.
 </laravel-boost-guidelines>
+
+<project-activity-log-rule>
+# Automatic `logs.md` Maintenance
+
+Always keep `logs.md` in the repository root up to date automatically whenever the user works in this repository or starts/continues a conversation — without waiting to be asked:
+- Inspect recent repository activity (`git status`, `git log`, newly created/modified files, and any commands or errors shared by the user).
+- Update `logs.md` with new work completed, commands run, created/modified files, endpoints/features added, and clear next steps so the user can resume seamlessly the next day.
+- Keep entries concise, accurate (only record verified files/commands/results), and organized by date/section.
+</project-activity-log-rule>
