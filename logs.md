@@ -1,12 +1,26 @@
 # Project Work Log — `first-laravel-app`
 
-**Last Updated:** 2026-12-02  
-**Git Branch:** `basic-api` (branched from `main` @ `c48969d first commit`)  
+**Last Updated:** 2026-12-03  
+**Git Branch:** `basic-api` (HEAD @ `dd3628a`, branched from `main` @ `c48969d first commit`)  
 **Tech Stack:** PHP 8.6.0 • Laravel `^13.17` • Laravel Sanctum `^4.0` • SQLite (`database/database.sqlite`)
 
 ---
 
-## 1. Aaj Kya-Kya Kiya (Chronological Summary)
+## Session Log — 2026-12-03
+
+### Progress & Current State
+1. Previous session changes committed and pushed to `origin/basic-api` in commit `dd3628a` (`feat: implement Product CRUD functionality with web and API controllers`).
+2. Created all 4 Web CRUD Blade views in `resources/views/products/` (currently untracked in git):
+   - [`resources/views/products/layout.blade.php`](file:///Users/anmol/Development/demo/first-laravel-app/resources/views/products/layout.blade.php) — Base HTML wrapper with Tailwind CSS v4 CDN (`@tailwindcss/browser@4`), `session('success')` flash alert, and `@yield('content')`.
+   - [`resources/views/products/index.blade.php`](file:///Users/anmol/Development/demo/first-laravel-app/resources/views/products/index.blade.php) — Stripped all Blade logic & Laravel integration (`@extends`, `@section`, `@forelse`, `@if`, `@csrf`, `@method`, `route()`, `$product`) to keep only static HTML markup for practice/UI separation.
+   - [`resources/views/products/create.blade.php`](file:///Users/anmol/Development/demo/first-laravel-app/resources/views/products/create.blade.php) — Create form (`POST products.store`, `@csrf`, `old()`, `@error`).
+   - [`resources/views/products/edit.blade.php`](file:///Users/anmol/Development/demo/first-laravel-app/resources/views/products/edit.blade.php) — Edit form (`POST` + `@method('PUT')` to `products.update`, `old('field', $product->field)`).
+3. **Remaining Web CRUD fix:**
+   - `app/Http/Controllers/ProductController.php` still needs `use Illuminate\Http\RedirectResponse;` imported at the top so `update()` and `destroy()` don't throw a `Class "App\Http\Controllers\RedirectResponse" not found` error when executed.
+
+---
+
+## 1. Aaj Kya-Kya Kiya (Chronological Summary — 2026-12-02)
 
 ### A. Initial Setup & Git
 1. Repo ko Git par initialize kiya (`first commit` — `c48969d` on `main`) aur naya branch **`basic-api`** banaya.
@@ -145,7 +159,7 @@ Base URL: `http://127.0.0.1:8000`
    - `php artisan serve` chalao aur upar wale 5 endpoints + empty `{}` validation (`422` response) test karo.
 2. **Web Blade Views (Agar browser UI bhi chahiye):**
    - `app/Http/Controllers/ProductController.php` ke top par `use Illuminate\Http\RedirectResponse;` add karna baaki hai (kyunki `update()` aur `destroy()` mein `: RedirectResponse` return type use hua hai).
-   - `resources/views/products/` folder mein `layout.blade.php`, `index.blade.php`, `create.blade.php`, `edit.blade.php` banana baaki hai.
+   - `resources/views/products/` ke 4 Blade views (`layout`, `index`, `create`, `edit`) ab ban chuke hain.
    - *(Ya agar sirf API project banana hai toh Web `ProductController.php` aur `routes/web.php` ke `products` route hata sakte ho.)*
 3. **Next Learning Topics:**
    - API Resources (`php artisan make:resource ProductResource`) clean JSON formatting ke liye
